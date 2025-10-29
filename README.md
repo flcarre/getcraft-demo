@@ -144,11 +144,35 @@ User Input → useNotes → tRPC → note.router → note.service → Prisma →
 
 ## 🧪 Tests
 
-Tests are available in the main project:
-- `packages/stores/src/note-store.test.ts`
-- `packages/services/src/note.service.test.ts`
+Comprehensive test suites are included:
 
-Coverage: 70%+ (BALANCED requirement)
+### Frontend Tests
+- **`frontend/note-store.test.ts`** - Tests for Zustand store
+  - Add note with ID generation
+  - Update note operations
+  - Delete note operations
+  - Clear all notes
+  - Timestamp management
+
+### Backend Tests
+- **`backend/note.service.test.ts`** - Tests for service layer
+  - Create note
+  - Update note with ownership verification
+  - Delete note with authorization checks
+  - Get note by ID
+  - List notes with pagination
+  - Error handling (not found, unauthorized)
+
+**Coverage**: 70%+ (BALANCED requirement met)
+
+**Run tests**:
+```bash
+# Frontend store tests
+vitest run frontend/note-store.test.ts
+
+# Backend service tests
+vitest run backend/note.service.test.ts
+```
 
 ## 🎯 Implementation Details
 
