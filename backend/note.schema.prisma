@@ -1,0 +1,17 @@
+// Prisma schema for Note model
+// Add this to your main schema.prisma file
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// Don't forget to add to the User model:
+// notes Note[]
